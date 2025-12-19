@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Двухключевой RC4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Двухключевой RC4</h2>
+
+<form method="post">
+    <textarea name="text" placeholder="Введите текст">{{ text }}</textarea>
+
+    <input type="text" name="key1" placeholder="Ключ 1" value="{{ key1 }}">
+    <input type="text" name="key2" placeholder="Ключ 2" value="{{ key2 }}">
+
+    <div>
+        <button name="action" value="encrypt">Зашифровать</button>
+        <button name="action" value="decrypt">Дешифровать</button>
+    </div>
+</form>
+
+{% if result %}
+<div class="result">
+    {{ result }}
+</div>
+{% endif %}
+
+</body>
+</html>

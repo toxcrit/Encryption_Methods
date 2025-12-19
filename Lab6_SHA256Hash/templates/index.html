@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SHA-256 Хэширование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>SHA-256 хэширование текста</h2>
+
+<form method="post">
+    <textarea name="text" placeholder="Введите текст">{{ text }}</textarea>
+    <button type="submit">Вычислить хэш</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <strong>SHA-256:</strong><br>
+    {{ result }}
+</div>
+{% endif %}
+
+</body>
+</html>

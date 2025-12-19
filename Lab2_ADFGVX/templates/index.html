@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ADFGVX</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Шифр ADFGVX</h2>
+
+<form method="post">
+    <textarea name="text" placeholder="Введите текст">{{ text }}</textarea>
+
+    <input type="text" name="key" placeholder="Ключ перестановки" value="{{ key }}">
+
+    <div class="buttons">
+        <button name="action" value="encrypt">Зашифровать</button>
+        <button name="action" value="decrypt">Дешифровать</button>
+    </div>
+</form>
+
+{% if result %}
+<div class="result">
+    {{ result }}
+</div>
+{% endif %}
+
+</body>
+</html>
